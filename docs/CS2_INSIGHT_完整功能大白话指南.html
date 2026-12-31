@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CS2 INSIGHT Studio · 完整功能大白话图解指南</title>
+<style>
+:root{
+  --bg:#0e0d0c;--panel:#161412;--surface:#1d1a17;--ink:#ece2cf;--body:#d5ccbb;--muted:#9a8c75;
+  --accent:#d4a04a;--accent-soft:rgba(212,160,74,.14);--accent-on:#0e0d0c;--line:#322e2a;--line-sub:#23201d;
+  --font-sans:'PingFang SC','Microsoft YaHei UI','Noto Sans SC',system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono','JetBrains Mono','Microsoft YaHei UI',ui-monospace,Consolas,monospace;
+}
+[data-theme="light"]{
+  --bg:#f2efe9;--panel:#faf8f3;--surface:#ffffff;--ink:#141311;--body:#33302b;--muted:#6e675c;
+  --accent:#9b5a2e;--accent-soft:rgba(155,90,46,.10);--accent-on:#faf8f3;--line:#d8d2c6;--line-sub:#e6e1d7;
+}
+*{box-sizing:border-box}
+html{scrollbar-gutter:stable;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:14px/1.7 var(--font-sans);-webkit-font-smoothing:antialiased}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:100vh}
+.sidebar{
+  position:sticky;top:0;height:100vh;overflow-y:auto;padding:22px 16px;
+  background:var(--panel);border-right:1px solid var(--line);
+  scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:var(--line) transparent;
+}
+.brand{padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.brand h1{margin:0;font-size:18px;color:var(--ink);letter-spacing:.01em}
+.brand p{margin:4px 0 0;font-size:12px;color:var(--muted)}
+.search-box{
+  width:100%;padding:9px 11px;border-radius:4px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);font:13px/1.4 var(--font-sans);margin-bottom:12px;
+}
+.search-box:focus{outline:2px solid var(--accent);outline-offset:1px}
+.theme-btn{
+  width:100%;padding:8px 10px;border-radius:4px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);font:500 12px/1.3 var(--font-sans);cursor:pointer;margin-bottom:14px;
+}
+.theme-btn:hover{border-color:var(--accent)}
+.toc{display:flex;flex-direction:column;gap:3px}
+.toc-link{
+  display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:4px;text-decoration:none;
+  color:var(--body);font-size:13px;border-left:2px solid transparent;
+}
+.toc-link:hover{background:var(--accent-soft);color:var(--ink);border-left-color:var(--accent)}
+.toc-tag{
+  font-family:var(--font-mono);font-size:11px;color:var(--accent);min-width:36px;font-weight:600;
+}
+.content{padding:28px 36px 80px;max-width:1120px;width:100%;margin:0 auto}
+.hero{
+  padding:22px 24px;border-radius:6px;background:var(--panel);border:1px solid var(--line);margin-bottom:28px;
+}
+.hero h2{margin:0 0 8px;font-size:22px;color:var(--ink)}
+.hero p{margin:0;color:var(--muted);font-size:14px;line-height:1.75}
+.hero-tips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{
+  padding:4px 10px;border-radius:4px;border:1px solid var(--line);background:var(--surface);
+  font-size:12px;color:var(--ink);
+}
+.guide-sec{margin-bottom:34px;scroll-margin-top:20px}
+.sec-top{display:flex;align-items:center;gap:10px;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.sec-tag{
+  padding:2px 8px;border-radius:4px;background:var(--accent-soft);color:var(--accent);
+  font-family:var(--font-mono);font-size:12px;font-weight:600;
+}
+.sec-top h2{margin:0;font-size:18px;color:var(--ink)}
+.sec-intro{margin:0 0 14px;color:var(--muted);font-size:13px}
+.item-list{display:flex;flex-direction:column;gap:12px}
+.item-card{
+  padding:15px 18px;border-radius:6px;background:var(--panel);border:1px solid var(--line-sub);
+}
+.item-name{margin:0 0 10px;font-size:15px;color:var(--ink);font-weight:600}
+.cols-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.col-box{padding:10px 12px;border-radius:4px;background:var(--surface);border:1px solid var(--line-sub)}
+.col-lbl{font-size:12px;font-weight:600;color:var(--accent);margin-bottom:5px}
+.col-box p{margin:0;font-size:13px;color:var(--body);line-height:1.65}
+.empty-search{display:none;padding:32px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:6px}
+@media(max-width:960px){
+  .layout{grid-template-columns:1fr}
+  .sidebar{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}
+  .cols-3{grid-template-columns:1fr}
+  .content{padding:20px 16px 60px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">
+      <h1>CS2 INSIGHT 功能指南</h1>
+      <p>大白话 · 覆盖 p4 全部 11 页与所有交互按钮</p>
+    </div>
+    <input class="search-box" id="searchBox" type="search" placeholder="搜任意按钮、设置或术语（如：BVH、双开、完整回合）…">
+    <button class="theme-btn" id="themeToggle" type="button">切换浅色 / 深色护眼模式</button>
+    <nav class="toc"><a href="#quickstart" class="toc-link"><span class="toc-tag">MAP</span><span>00 · 30 秒看懂整个界面怎么分工</span></a>
+<a href="#p4-studio" class="toc-link"><span class="toc-tag">FLOW</span><span>01 · 一键出片台（FLOW · 日常主力页）</span></a>
+<a href="#p4-overview" class="toc-link"><span class="toc-tag">01</span><span>02 · 总览仪表盘（01）</span></a>
+<a href="#p4-director" class="toc-link"><span class="toc-tag">BVH</span><span>03 · 导演构图台（BVH）</span></a>
+<a href="#p4-recipes" class="toc-link"><span class="toc-tag">JSON</span><span>04 · 声明式配方工坊（JSON）</span></a>
+<a href="#p4-ai" class="toc-link"><span class="toc-tag">LLM</span><span>05 · AI 导演 &amp; 审片（LLM）</span></a>
+<a href="#p4-prefs" class="toc-link"><span class="toc-tag">PREF</span><span>06 · 偏好权重微调（PREF）</span></a>
+<a href="#p4-highlights" class="toc-link"><span class="toc-tag">SHOT</span><span>07 · 高光列表（SHOT）</span></a>
+<a href="#p4-camera" class="toc-link"><span class="toc-tag">CAM</span><span>08 · 机位与变体（CAM）</span></a>
+<a href="#p4-media" class="toc-link"><span class="toc-tag">MP4</span><span>09 · 成片与拼图（MP4）</span></a>
+<a href="#p4-settings" class="toc-link"><span class="toc-tag">双开</span><span>10 · 模型 API 与设置（双开）</span></a>
+<a href="#p4-tools" class="toc-link"><span class="toc-tag">CLI</span><span>11 · 本地工具集（CLI）</span></a>
+<a href="#render-modal" class="toc-link"><span class="toc-tag">R18</span><span>12 · 离线渲染确认弹窗与安全须知</span></a></nav>
+  </aside>
+  <main class="content">
+    <header class="hero">
+      <h2>CS2 INSIGHT Studio · 一目了然大白话说明书</h2>
+      <p>这份指南按你截图（p4 左侧全部 11 个页面 + 顶栏状态栏 + 04 多轮优化 + 外观定制 + 完整回合跟拍 + 离线渲染弹窗）逐项拆解。每一项都只讲三件事：<b>它是干嘛的</b>、<b>你点/改了会影响什么</b>、<b>界面上体现了什么</b>。</p>
+      <div class="hero-tips">
+        <span class="chip">日常 90% 操作只在「一键出片台」</span>
+        <span class="chip">所有数值均为真实 Demo 计算</span>
+        <span class="chip">R18 离线隔离，绝不改动 Steam 配置</span>
+        <span class="chip">左侧搜索框可秒查任意按钮</span>
+      </div>
+    </header>
+    <div class="empty-search" id="emptySearch">没有找到匹配的按钮或设置，换个关键词试试。</div>
+    
+      <section class="guide-sec" id="quickstart">
+        <div class="sec-top">
+          <span class="sec-tag">MAP</span>
+          <h2>00 · 30 秒看懂整个界面怎么分工</h2>
+        </div>
+        <p class="sec-intro">整个 CS2 INSIGHT Studio 就像一张电影剪辑师的工作桌：左边选页面、中间干活、右上角看进度和换皮肤、右边有问答小助手。平时 90% 的活都在第一页「一键出片台」就能一路做完。</p>
+        <div class="item-list">
+        <article class="item-card" data-search="00 · 30 秒看懂整个界面怎么分工 顶部标题栏（topbar） 最上面一条横向工具栏，包含当前页面名、实时状态栏、r18 安全标记、外观定制、模型 api、助手开关。 随时让你知道后台有没有在干活、ai 模型通没通，点对应按钮直接弹抽屉或弹窗。 实时体现：当前进度百分比与耗时（如「bvh 避障编排 · 58% · 4.2s」）、顶栏底边细进度条、是否处于 r18 离线安全隔离态。">
+          <h3 class="item-name">顶部标题栏（Topbar）</h3>
+          <div class="cols-3">
+            <div class="col-box"><div class="col-lbl">大白话：它是干嘛的</div><p>最上面一条横向工具栏，包含当前页面名、实时状态栏、R18 安全标记、外观定制、模型 API、助手开关。</p></div>
+            <div class="col-box"><div class="col-lbl">点 / 改了会影响什么</div><p>随时让你知道后台有没有在干活、AI 模型通没通，点对应按钮直接弹抽屉或弹窗。</p></div>
+            <div class="col-box"><div class="col-lbl">界面上体现了什么</div><p>实时体现：当前进度百分比与耗时（如「BVH 避障编排 · 58% · 4.2s」）、顶栏底边细进度条、是否处于 R18 离线安全隔离态。</p></div>
+          </div>
+        </article>
+        <article class="item-card" data-search="00 · 30 秒看懂整个界面怎么分工 左侧导航栏（即 p4 全部 11 项） 分成三大块：「快速出片」（日常主流程）、「导演精调」（手动微调与高级玩法）、「素材与诊断」（查列表、看成片、配环境）。最底部还能切换 demo 和主题。 切到不同工作区视图，不会丢掉你已经生成的进度或本地配置。 左侧强调金条标出你当前所在页面，右侧英文短标（flow / bvh / json / 双开等）提示该页核心功能。">
+          <h3 class="item-name">左侧导航栏（即 p4 全部 11 项）</h3>
+          <div class="cols-3">
+            <div class="col-box"><div class="col-lbl">大白话：它是干嘛的</div><p>分成三大块：「快速出片」（日常主流程）、「导演精调」（手动微调与高级玩法）、「素材与诊断」（查列表、看成片、配环境）。最底部还能切换 Demo 和主题。</p></div>
+            <div class="col-box"><div class="col-lbl">点 / 改了会影响什么</div><p>切到不同工作区视图，不会丢掉你已经生成的进度或本地配置。</p></div>
+            <div class="col-box"><div class="col-lbl">界面上体现了什么</div><p>左侧强调金条标出你当前所在页面，右侧英文短标（FLOW / BVH / JSON / 双开等）提示该页核心功能。</p></div>
+          </div>
+        </article>
+        <article class="item-card" data-search="00 · 30 秒看懂整个界面怎么分工 右侧 insight agent 助手 随时可以点顶栏「insight agent」展开或收起的对话栏。 问它当前 demo 哪个镜头最好、用了什么机位、为什么某个镜头被跳过；打开顶部「dsh/tier1 润色」开关后，回答会经过你配的文本大模型润色得更自然。 体现当前 demo 的真实分析数据与诊断结论，不瞎编。">
+          <h3 class="item-name">右侧 Insight Agent 助手</h3>
+          <div class="cols-3">
+            <div class="col-box"><div class="col-lbl">大白话：它是干嘛的</div><p>随时可以点顶栏「Insight Agent」展开或收起的对话栏。</p></div>
+            <div class="col-box"><div class="col-lbl">点 / 改了会影响什么</div><p>问它当前 Demo 哪个镜头最好、用了什么机位、为什么某个镜头被跳过；打开顶部「DSH/Tier1 润色」开关后，回答会经过你配的文本大模型润色得更自然。</p></div>
+            <div class="col-box"><div class="col-lbl">界面上体现了什么</div><p>体现当前 Demo 的真实分析数据与诊断结论，不瞎编。</p></div>
+          </div>
+        </article>
+        <article class="item-card" data-search="00 · 30 秒看懂整个界面怎么分工 右侧「外观与个性定制」抽屉 点顶栏「外观定制」或左侧栏底部「自定义背景 / 字体 / 配色」滑出来。 可以导入你自己的电脑图片当背景、调字号大小（85%-125%）、换 5 种字体或填本机任意字体名、换 8 套主题或自己挑颜色、改圆角和松紧度。 拖动滑块画面实时变样；点「保存到本地配置」写入 u:\deepseek\cs2cam\ui_prefs.json，下次打开自动还原。">
+          <h3 class="item-name">右侧「外观与个性定制」抽屉</h3>
+          <div class="cols-3">
+            <div class="col-box"><div class="col-lbl">大白话：它是干嘛的</div><p>点顶栏「外观定制」或左侧栏底部「自定义背景 / 字体 / 配色」滑出来。</p></div>
+            <div class="col-box"><div class="col-lbl">点 / 改了会影响什么</div><p>可以导入你自己的电脑图片当背景、调字号大小（85%-125%）、换 5 种字体或填本机任意字体名、换 8 套主题或自己挑颜色、改圆角和松紧度。</p></div>
+            <div class="col-box"><div class="col-lbl">界面上体现了什么</div><p>拖动滑块画面实时变样；点「保存到本地配置」写入 &lt;workspace&gt;/ui_prefs.json，下次打开自动还原。</p></div>
+          </div>
+        </article></div>
+      </section>
+      <section class="guide-sec" id="p4-studio">
+        <div class="sec-top">
+          <span class="sec-tag">FLOW</span>
+          <h2>01 · 一键出片台（FLOW · 日常主力页）</h2>
+        </div>
+        <p class="sec-intro">从头到尾做一条 CS2 电影大片的主战场，按「01 导入 → 02 选镜/选回合 → 03 预览 → 04 多轮微调」四步从上往下排好，顶部还有可点击的 4 步进度条。</p>
+        <div class="item-list">
+        <article class="item-card" data-search="01 · 一键出片台（flow · 日常主力页） 顶部 4 步进度条 &amp; 4 块数据卡 一眼看清录像导没导、选了几镜、出了几条成片、现在是第几版、平均构图打分多少。 点进度条里的任意一步会平滑滚动到对应区域。 体现当前工程真实进度（有勾=已完成），数字全部来自真实分析与编译结果，绝不造假。">
+          <h3 class="item-name">顶部 4 步进度条 &amp; 4 块数据卡</h3>
+          <div class="cols-3">
+            <div class="col-box"><div class="col-lbl">大白话：它是干嘛的</div><p>一眼看清录像导没导、选了几镜、出了几条成片、现在是第几版、平均构图打分多少。</p></div>
+            <div class="col-box"><div class="col-lbl">点 / 改了会影响什么</div><p>点进度条里的任意一步会平滑滚动到对应区域。</p></div>
+            <div class="col-box"><div class="col-lbl">界面上体现了什么</div><p>体现当前工程真实进度（有勾=已完成），数字全部来自真实分析与编译结果，绝不造假。</p></div>
+          </div>
+        </article>
+        <article class="item-card" data-search="01 · 一键出片台（flow · 日常主力页） 01 导入本地 demo · 来源平台下拉框 可选「自动识别 / 完美世界 / 5e 对战平台 / 官匹」，旁边「按所选平台重解析」按钮可强制按指定平台重扫一遍。 影响热身死斗、刀局、买枪冻结期和赛后结算战绩表的过滤规则，防止录进热身瞬移或赛后空白画面。 导入完成后顶部标签自动显示地图名、tickrate（如 64 tick）与有效击杀/回合数。">
+          <h3 class="item-name">01 导入本地 Demo · 来源平台下拉框</h3>
+          <div class="cols-3">
+            <div class="col-box"><div class="col-lbl">大白话：它是干嘛的</div><p>可选「自动识别 / 完美世界 / 5E 对战平台 / 官匹」，旁边「按所选平台重解析」按钮可强制按指定平台重扫一遍。</p></div>
+            <div class="col-box"><div class="col-lbl">点 / 改了会影响什么</div><p>影响热身死斗、刀局、买枪冻结期和赛后结算战绩表的过滤规则，防止录进热身瞬移或赛后空白画面。</p></div>
+            <div class="col-box"><div class="col-lbl">界面上体现了什么</div><p>导入完成后顶部标签自动显示地图名、tickrate（如 64 tick）与有效击杀/回合数。</p></div>
+          </div>
+        </article>
+        <article class="item-card" data-search="01 · 一键出片台（flow · 日常主力页） 01 拖拽上传框 / 本机路径导入 / 历史 demo 把 .dem 文件直接拖进虚线框，或粘贴完整路径点「路径导入」；下方按钮可一键切回以前分析过的 demo。 自动把 demo 解析成轨迹、击杀、烟雾、c4 和投掷物 3d 坐标，并初步规划高光镜头。 解析完毕后，下方 02 区立刻刷出所有可选高光卡片与完整回合列表。">
+          <h3 class="item-name">01 拖拽上传框 / 本机路径导入 / 历史 Demo</h3>
+          <div class="cols-3">
+            <div class="col-box"><div class="col-lbl">大白话：它是干嘛的</div><p>把 .dem 文件直接拖进虚线框，或粘贴完整路径点「路径导入」；下方按钮可一键切回以前分析过的 Demo。</p></div>
+            <div class="col-box"><div class="col-lbl">点 / 改了会影响什么</div><p>自动把 Demo 解析成轨迹、击杀、烟雾、C4 和投掷物 3D 坐标，并初步规划高光镜头。</p></div>
+            <div class="col-box"><div class="col-lbl">界面上体现了什么</div><p>解析完毕后，下方 02 区立刻刷出所有可选高光卡片与完整回合列表。</p></div>
+          </div>
+        </article>
+        <article class="item-card" data-search="01 · 一键出片台（flow · 日常主力页） 02 提示词框 + 快捷风格胶囊 用大白话写你想要的感觉（比如「多静镜变焦、少平移、一镜拍到玩家和 c4」），懒得打字可直接点下方预设胶囊（如「叙事感·静镜变焦一镜双物」「低机位慢推」「高燃+慢动作」）。 直接影响 ai 导演选什么机位模板、fov 推拉幅度、动静比例，带「叙事/故事/主题」词会自动启用 风格的 narrative_story 导演。 提交后在 03 预览和 04 版本记录里能看到系统实际采纳的机位与评分变化。">
+          <h3 class="item-name">02 提示词框 + 快捷风格胶囊</h3>
+          <div class="cols-3">
+            <div class="col-box"><div class="col-lbl">大白话：它是干嘛的</div><p>用大白话写你想要的感觉（比如「多静镜变焦、少平移、一镜拍到玩家和 C4」），懒得打字可直接点下方预设胶囊（如「叙事感·静镜变焦一镜双物」「低机位慢推」「高燃+慢动作」）。</p></div>
+            <div class="col-box"><div class="col-lbl">点 / 改了会影响什么</div><p>直接影响 AI 导演选什么机位模板、FOV 推拉幅度、动静比例，带「叙事/故事/主题」词会自动启用 电影叙事 风格的 narrative_story 导演。</p></div>
+            <div class="col-box"><div class="col-lbl">界面上体现了什么</div><p>提交后在 03 预览和 04 版本记录里能看到系统实际采纳的机位与评分变化。</p></div>
+          </div>
+        </article>
+        <article class="item-card" data-search="01 · 一键出片台（flow · 日常主力页） 02 主操作行（一键直接运镜 / 直接渲染 .mp4 / 一键预览 / 包含渲染开关） 主按钮「一键直接运镜」只算路径很快；「直接渲染 .mp4」会弹窗确认后拉起离线 hlae+cs2 真正录视频；「一键预览」直接跳到 03 雷达看轨迹。 打开「一键运镜包含渲染 .mp4」开关时，点一次主按钮就会自动算完紧接着弹出渲染确认窗。 下方渲染进度条实时显示当前录到第几个 take、已耗时和最终输出路径。">
+          <h3 class="item-name">02 主操作行（一键直接运镜 / 直接渲染 .mp4 / 一键预览 / 包含渲染开关）</h3>
+          <div class="cols-3">
+            <div class="col-box"><div class="col-lbl">大白话：它是干嘛的</div><p>主按钮「一键直接运镜」只算路径很快；「直接渲染 .mp4」会弹窗确认后拉起离线 HLAE+CS2 真正录视频；「一键预览」直接跳到 03 雷达看轨迹。</p></div>
+            <div class="col-box"><div class="col-lbl">点 / 改了会影响什么</div><p>打开「一键运镜包含渲染 .mp4」开关时，点一次主按钮就会自动算完紧接着弹出渲染确认窗。</p></div>
+            <div class="col-box"><div class="col-lbl">界面上体现了什么</div><p>下方渲染进度条实时显示当前录到第几个 take、已耗时和最终输出路径。</p></div>
+          </div>
+        </article>
+        <article class="item-card" data-search="01 · 一键出片台（flow · 日常主力页） 02 双模式大卡片：「击杀事件分镜头」 vs 「完整回合全景跟拍（不限时）」 左边模式让你从系统自动挑出来的多杀/高光片段里勾选；右边醒目卡片切换到「完整回合全景跟拍」，按回合分页列出全场比赛每位玩家的击杀明细。 切到「完整回合」并点选某回合+某位玩家后，系统会不限时长（60秒、140秒都行）从开局一路跟拍到回合结束，完整交代走位、道具意图、接敌与残局，绝不截断在 30 秒也不会录进结算表。 分页器展示每回合胜负、结束方式（拆包/引爆/全灭）、总时长与 ct/t 双列玩家卡片及逐杀时间线。">
+          <h3 class="item-name">02 双模式大卡片：「击杀事件分镜头」 vs 「完整回合全景跟拍（不限时）」</h3>
+          <div class="cols-3">
+            <div class="col-box"><div class="col-lbl">大白话：它是干嘛的</div><p>左边模式让你从系统自动挑出来的多杀/高光片段里勾选；右边醒目卡片切换到「完整回合全景跟拍」，按回合分页列出全场比赛每位玩家的击杀明细。</p></div>
+            <div class="col-box"><div class="col-lbl">点 / 改了会影响什么</div><p>切到「完整回合」并点选某回合+某位玩家后，系统会不限时长（60秒、140秒都行）从开局一路跟拍到回合结束，完整交代走位、道具意图、接敌与残局，绝不截断在 30 秒也不会录进结算表。</p></div>
+            <div class="col-box"><div class="col-lbl">界面上体现了什么</div><p>分页器展示每回合胜负、结束方式（拆包/引爆/全灭）、总时长与 CT/T 双列玩家卡片及逐杀时间线。</p></div>
+          </div>
+        </article>
+        <article class="item-card" data-search="01 · 一键出片台（flow · 日常主力页） 02 高级功能抽屉（默认折叠） 展开后可调：输出预设（720p30 快速 / 1080p60 成片 / 4k60 prores）、多机位变体、导演风格、慢动作倍率、运动模糊采样、深度通道、强制重规划、包含第一人称 pov。 直接影响成片画质、帧率、文件大小、运镜套路和录制耗时；默认参数已调至最佳，日常不用动。 编译后在 03 遥测与渲染弹窗中会体现对应的分辨率、帧率与预计录制时间。">
+          <h3 class="item-name">02 高级功能抽屉（默认折叠）</h3>
+          <div class="cols-3">
+            <div class="col-box"><div class="col-lbl">大白话：它是干嘛的</div><p>展开后可调：输出预设（720p30 快速 / 1080p60 成片 / 4K60 ProRes）、多机位变体、导演风格、慢动作倍率、运动模糊采样、深度通道、强制重规划、包含第一人称 POV。</p></div>
+            <div class="col-box"><div class="col-lbl">点 / 改了会影响什么</div><p>直接影响成片画质、帧率、文件大小、运镜套路和录制耗时；默认参数已调至最佳，日常不用动。</p></div>
+            <div class="col-box"><div class="col-lbl">界面上体现了什么</div><p>编译后在 03 遥测与渲染弹窗中会体现对应的分辨率、帧率与预计录制时间。</p></div>
+          </div>
+        </article>
+        <article class="item-card" data-search="01 · 一键出片台（flow · 日常主力页） 03 一键预览（2d 雷达回放 / 成片播放 / 分镜拼图） 不启动游戏就能先看走位：点播放看相机（琥珀点）怎么跟着主角和对手移动；有成片后可直接在网页里播 .mp4，还能点「多模态 ai 审片」或「审片并自动返修」。 帮你提前发现机位角度满不满意，满意再去录视频，省掉白等录制的时间。 右侧遥测面板显示当前镜头的构图总分、可见率、防穿墙率、双主体无重叠等级（s/a 级）与防抖分数。">
+          <h3 class="item-name">03 一键预览（2D 雷达回放 / 成片播放 / 分镜拼图）</h3>
+          <div class="cols-3">
+            <div class="col-box"><div class="col-lbl">大白话：它是干嘛的</div><p>不启动游戏就能先看走位：点播放看相机（琥珀点）怎么跟着主角和对手移动；有成片后可直接在网页里播 .mp4，还能点「多模态 AI 审片」或「审片并自动返修」。</p></div>
+            <div class="col-box"><div class="col-lbl">点 / 改了会影响什么</div><p>帮你提前发现机位角度满不满意，满意再去录视频，省掉白等录制的时间。</p></div>
+            <div class="col-box"><div class="col-lbl">界面上体现了什么</div><p>右侧遥测面板显示当前镜头的构图总分、可见率、防穿墙率、双主体无重叠等级（S/A 级）与防抖分数。</p></div>
+          </div>
+        </article>
+        <article class="item-card" data-search="01 · 一键出片台（flow · 日常主力页） 04 多轮提示词优化 &amp; 版本回退（含 p1 / p2） 看了预览觉得不够好，就在这里继续用大白话提修改意见（比如「再拉近一点」「给敌人多点特写」），点「提交优化并生成新版本」。 后台异步单飞执行（不再卡死页面、按钮自动防连点），结合历史版本增量微调并生成新快照（v002、v003…），随时点任意历史版本「回退」或选两版做「对比」。 按下瞬间顶部弹出悬浮进度弹幕，按钮下方展开 4 步实时进度卡（读要求→ai导演→bvh编译→存档对比），顶栏状态条同步显示百分比与耗时，随时可点「取消任务」。">
+          <h3 class="item-name">04 多轮提示词优化 &amp; 版本回退（含 p1 / p2）</h3>
+          <div class="cols-3">
+            <div class="col-box"><div class="col-lbl">大白话：它是干嘛的</div><p>看了预览觉得不够好，就在这里继续用大白话提修改意见（比如「再拉近一点」「给敌人多点特写」），点「提交优化并生成新版本」。</p></div>
+            <div class="col-box"><div class="col-lbl">点 / 改了会影响什么</div><p>后台异步单飞执行（不再卡死页面、按钮自动防连点），结合历史版本增量微调并生成新快照（v002、v003…），随时点任意历史版本「回退」或选两版做「对比」。</p></div>
+            <div class="col-box"><div class="col-lbl">界面上体现了什么</div><p>按下瞬间顶部弹出悬浮进度弹幕，按钮下方展开 4 步实时进度卡（读要求→AI导演→BVH编译→存档对比），顶栏状态条同步显示百分比与耗时，随时可点「取消任务」。</p></div>
+          </div>
+        </article></div>
+      </section>
+      <section class="guide-sec" id="p4-overview">
+        <div class="sec-top">
+          <span class="sec-tag">01</span>
+          <h2>02 · 总览仪表盘（01）</h2>
+        </div>
+        <p class="sec-intro">整个项目的「体检报告页」，集中展示当前 Demo 的基础信息、解析完整性、已生成文件数量和环境状态。</p>
+        <div class="item-list">
+        <article class="item-card" data-search="02 · 总览仪表盘（01） demo 摘要信息卡 展示当前录像的文件名、地图、来源平台（完美/5e/官匹）、回合数、有效击杀数、被过滤掉的热身/假击杀数。 纯只读展示，帮你核对 demo 解析得对不对。 体现解析层是否完整读出轨迹、烟雾和 3d 世界锚点（c4/投掷物）。">
+          <h3 class="item-name">Demo 摘要信息卡</h3>
+          <div class="cols-3">
+            <div class="col-box"><div class="col-lbl">大白话：它是干嘛的</div><p>展示当前录像的文件名、地图、来源平台（完美/5E/官匹）、回合数、有效击杀数、被过滤掉的热身/假击杀数。</p></div>
+            <div class="col-box"><div class="col-lbl">点 / 改了会影响什么</div><p>纯只读展示，帮你核对 Demo 解析得对不对。</p></div>
+            <div class="col-box"><div class="col-lbl">界面上体现了什么</div><p>体现解析层是否完整读出轨迹、烟雾和 3D 世界锚点（C4/投掷物）。</p></div>
+          </div>
+        </article>
+        <article class="item-card" data-search="02 · 总览仪表盘（01） 管线就绪度与质检概览 列出解析、规划、bvh 编译、渲染输出四个阶段的完成状态。 方便定位当前卡在流程的哪一步。 体现本地工作区里真实存在的产物文件，无虚构数据。">
+          <h3 class="item-name">管线就绪度与质检概览</h3>
+          <div class="cols-3">
+            <div class="col-box"><div class="col-lbl">大白话：它是干嘛的</div><p>列出解析、规划、BVH 编译、渲染输出四个阶段的完成状态。</p></div>
+            <div class="col-box"><div class="col-lbl">点 / 改了会影响什么</div><p>方便定位当前卡在流程的哪一步。</p></div>
+            <div class="col-box"><div class="col-lbl">界面上体现了什么</div><p>体现本地工作区里真实存在的产物文件，无虚构数据。</p></div>
+          </div>
+        </article></div>
+      </section>
+      <section class="guide-sec" id="p4-director">
+        <div class="sec-top">
+          <span class="sec-tag">BVH</span>
+          <h2>03 · 导演构图台（BVH）</h2>
+        </div>
+        <p class="sec-intro">想精细手动调某一个镜头的某一段机位时来这里——相当于摄影指导的「逐镜机位微调桌」。</p>
+        <div class="item-list">
+        <article class="item-card" data-search="03 · 导演构图台（bvh） 镜头选择器 &amp; 分段切换按钮 先挑哪个镜头（如 shot_01），再点下面第几段（cam_1 / cam_2…）。 决定当前右侧雷达和下方滑块正在修改哪一小段。 体现该段的起止时间、当前模板、叙事意图与 3d 锚点。">
+          <h3 class="item-name">镜头选择器 &amp; 分段切换按钮</h3>
+          <div class="cols-3">
+            <div class="col-box"><div class="col-lbl">大白话：它是干嘛的</div><p>先挑哪个镜头（如 shot_01），再点下面第几段（cam_1 / cam_2…）。</p></div>
+            <div class="col-box"><div class="col-lbl">点 / 改了会影响什么</div><p>决定当前右侧雷达和下方滑块正在修改哪一小段。</p></div>
+            <div class="col-box"><div class="col-lbl">界面上体现了什么</div><p>体现该段的起止时间、当前模板、叙事意图与 3D 锚点。</p></div>
+          </div>
+        </article>
+        <article class="item-card" data-search="03 · 导演构图台（bvh） top-k 候选机位卡片（点击切换） 算法为每一段提前算好了多个不穿墙的高分候选机位（如不同方位、不同景别）。 点哪张卡片就立刻把该段换成那个机位方案，保存到 director_overrides.json。 每张卡体现真实 bvh 评分、可见度、防穿墙间隙、双人同框率与是否 s 级一镜双物。">
+          <h3 class="item-name">Top-K 候选机位卡片（点击切换）</h3>
+          <div class="cols-3">
+            <div class="col-box"><div class="col-lbl">大白话：它是干嘛的</div><p>算法为每一段提前算好了多个不穿墙的高分候选机位（如不同方位、不同景别）。</p></div>
+            <div class="col-box"><div class="col-lbl">点 / 改了会影响什么</div><p>点哪张卡片就立刻把该段换成那个机位方案，保存到 director_overrides.json。</p></div>
+            <div class="col-box"><div class="col-lbl">界面上体现了什么</div><p>每张卡体现真实 BVH 评分、可见度、防穿墙间隙、双人同框率与是否 S 级一镜双物。</p></div>
+          </div>
+        </article>
+        <article class="item-card" data-search="03 · 导演构图台（bvh） 偏航 / 高度 / fov 三滑块 + 锁定开关 + 指定配方 + 重编译本镜 手动把镜头往左/右挪几度、抬高/压低高度、推近/拉远焦距（fov），或给这段硬指定一个配方；「锁定」后 ai 多轮优化不会覆盖你手调的这段。 只改当前这一段并重新编译这一镜，几秒就能看到雷达轨迹变化。 点「保存微调」与「重编译本镜」后，新的轨迹和评分立刻反映在雷达图和 03 预览里。">
+          <h3 class="item-name">偏航 / 高度 / FOV 三滑块 + 锁定开关 + 指定配方 + 重编译本镜</h3>
+          <div class="cols-3">
+            <div class="col-box"><div class="col-lbl">大白话：它是干嘛的</div><p>手动把镜头往左/右挪几度、抬高/压低高度、推近/拉远焦距（FOV），或给这段硬指定一个配方；「锁定」后 AI 多轮优化不会覆盖你手调的这段。</p></div>
+            <div class="col-box"><div class="col-lbl">点 / 改了会影响什么</div><p>只改当前这一段并重新编译这一镜，几秒就能看到雷达轨迹变化。</p></div>
+            <div class="col-box"><div class="col-lbl">界面上体现了什么</div><p>点「保存微调」与「重编译本镜」后，新的轨迹和评分立刻反映在雷达图和 03 预览里。</p></div>
+          </div>
+        </article></div>
+      </section>
+      <section class="guide-sec" id="p4-recipes">
+        <div class="sec-top">
+          <span class="sec-tag">JSON</span>
+          <h2>04 · 声明式配方工坊（JSON）</h2>
+        </div>
+        <p class="sec-intro">管理可复用的「镜头运动配方」（JSON 文件）。内置 8 套经典电影配方（含 叙事静镜光学变焦与一镜双物纵深），你也可以自己新建或让 AI 写新配方。</p>
+        <div class="item-list">
+        <article class="item-card" data-search="04 · 声明式配方工坊（json） 配方列表（内置 + 自定义） 点左边任意配方，右边显示它的完整参数说明和 json 配置。 内置配方只读保底；你保存的自定义配方会放进工作区 recipes/ 目录，全局随时可用。 体现该配方是静镜还是跟拍、锚点模式（主角/双主体/中点）以及默认 fov 与平滑参数。">
+          <h3 class="item-name">配方列表（内置 + 自定义）</h3>
+          <div class="cols-3">
+            <div class="col-box"><div class="col-lbl">大白话：它是干嘛的</div><p>点左边任意配方，右边显示它的完整参数说明和 JSON 配置。</p></div>
+            <div class="col-box"><div class="col-lbl">点 / 改了会影响什么</div><p>内置配方只读保底；你保存的自定义配方会放进工作区 recipes/ 目录，全局随时可用。</p></div>
+            <div class="col-box"><div class="col-lbl">界面上体现了什么</div><p>体现该配方是静镜还是跟拍、锚点模式（主角/双主体/中点）以及默认 FOV 与平滑参数。</p></div>
+          </div>
+        </article>
+        <article class="item-card" data-search="04 · 声明式配方工坊（json） ai 自然语言生成配方 + 校验 + 保存 / 删除 打一句想要的新运镜（例如「贴地缓慢后拉并推近长焦」），让 ai 自动生成合法 json，点「校验 schema 与 bvh」确认不越界后点「保存」。 保存后在「导演构图台」和 ai 导演优化里就能直接选用这套新机位。 校验区会明确告诉你哪些参数合法、有没有超范围或碰撞风险。">
+          <h3 class="item-name">AI 自然语言生成配方 + 校验 + 保存 / 删除</h3>
+          <div class="cols-3">
+            <div class="col-box"><div class="col-lbl">大白话：它是干嘛的</div><p>打一句想要的新运镜（例如「贴地缓慢后拉并推近长焦」），让 AI 自动生成合法 JSON，点「校验 Schema 与 BVH」确认不越界后点「保存」。</p></div>
+            <div class="col-box"><div class="col-lbl">点 / 改了会影响什么</div><p>保存后在「导演构图台」和 AI 导演优化里就能直接选用这套新机位。</p></div>
+            <div class="col-box"><div class="col-lbl">界面上体现了什么</div><p>校验区会明确告诉你哪些参数合法、有没有超范围或碰撞风险。</p></div>
+          </div>
+        </article></div>
+      </section>
+      <section class="guide-sec" id="p4-ai">
+        <div class="sec-top">
+          <span class="sec-tag">LLM</span>
+          <h2>05 · AI 导演 &amp; 审片（LLM）</h2>
+        </div>
+        <p class="sec-intro">集中使用大模型能力的地方：既可以整场自然语言导演，也可以丢一条 B 站/本地参考视频进去让它学运镜，或者让多模态模型看你的成片挑毛病。</p>
+        <div class="item-list">
+        <article class="item-card" data-search="05 · ai 导演 &amp; 审片（llm） 整场 ai 导演策划 &amp; 解释当前运镜 输入整体风格要求生成完整编排计划，或点「解释当前编排」让 ai 告诉你每段为什么选这个机位。 调用文本 llm（未配 key 时自动走离线规则引擎），产出结构化 overrides。 体现 ai 给出的导演思路、节奏说明与具体改动了哪几段。">
+          <h3 class="item-name">整场 AI 导演策划 &amp; 解释当前运镜</h3>
+          <div class="cols-3">
+            <div class="col-box"><div class="col-lbl">大白话：它是干嘛的</div><p>输入整体风格要求生成完整编排计划，或点「解释当前编排」让 AI 告诉你每段为什么选这个机位。</p></div>
+            <div class="col-box"><div class="col-lbl">点 / 改了会影响什么</div><p>调用文本 LLM（未配 Key 时自动走离线规则引擎），产出结构化 overrides。</p></div>
+            <div class="col-box"><div class="col-lbl">界面上体现了什么</div><p>体现 AI 给出的导演思路、节奏说明与具体改动了哪几段。</p></div>
+          </div>
+        </article>
+        <article class="item-card" data-search="05 · ai 导演 &amp; 审片（llm） 参考视频 → 配方导出（支持本机路径或视频直链） 填一条你喜欢的 cs2 集锦视频路径或公网直链，自动分析镜头运动并导出一份可直接用的 json 配方。 勾选「保存到配方库」后可直接进入配方工坊复用。 体现提取出的静态/推拉/平移特征与生成的配方 json。">
+          <h3 class="item-name">参考视频 → 配方导出（支持本机路径或视频直链）</h3>
+          <div class="cols-3">
+            <div class="col-box"><div class="col-lbl">大白话：它是干嘛的</div><p>填一条你喜欢的 CS2 集锦视频路径或公网直链，自动分析镜头运动并导出一份可直接用的 JSON 配方。</p></div>
+            <div class="col-box"><div class="col-lbl">点 / 改了会影响什么</div><p>勾选「保存到配方库」后可直接进入配方工坊复用。</p></div>
+            <div class="col-box"><div class="col-lbl">界面上体现了什么</div><p>体现提取出的静态/推拉/平移特征与生成的配方 JSON。</p></div>
+          </div>
+        </article>
+        <article class="item-card" data-search="05 · ai 导演 &amp; 审片（llm） 多模态视觉审片（看拼图 / 看成片） 把渲染出来的成片或分镜拼图交给多模态视觉模型（如 qwen omni）打分挑错（穿墙、构图偏、主体太小、过曝遮挡）。 点「审片并自动返修」会把问题直接转成参数修正并生成新版本。 体现视觉打分、逐条问题清单和返修后的版本变化。">
+          <h3 class="item-name">多模态视觉审片（看拼图 / 看成片）</h3>
+          <div class="cols-3">
+            <div class="col-box"><div class="col-lbl">大白话：它是干嘛的</div><p>把渲染出来的成片或分镜拼图交给多模态视觉模型（如 Qwen Omni）打分挑错（穿墙、构图偏、主体太小、过曝遮挡）。</p></div>
+            <div class="col-box"><div class="col-lbl">点 / 改了会影响什么</div><p>点「审片并自动返修」会把问题直接转成参数修正并生成新版本。</p></div>
+            <div class="col-box"><div class="col-lbl">界面上体现了什么</div><p>体现视觉打分、逐条问题清单和返修后的版本变化。</p></div>
+          </div>
+        </article></div>
+      </section>
+      <section class="guide-sec" id="p4-prefs">
+        <div class="sec-top">
+          <span class="sec-tag">PREF</span>
+          <h2>06 · 偏好权重微调（PREF）</h2>
+        </div>
+        <p class="sec-intro">控制导演打分裁判的「个人口味天平」——决定算法挑机位时更看重画面稳定、三分法构图、还是双人同框。</p>
+        <div class="item-list">
+        <article class="item-card" data-search="06 · 偏好权重微调（pref） 构图 / 双主体 / 流畅度 / 距离等权重滑块 拖动滑块调高或调低各项打分比重，点「保存偏好」生效。 影响后续每次 bvh 候选排序时，系统更偏向选哪一类机位。 体现当前生效的权重数值；点「恢复默认」立刻回到黄金基线。">
+          <h3 class="item-name">构图 / 双主体 / 流畅度 / 距离等权重滑块</h3>
+          <div class="cols-3">
+            <div class="col-box"><div class="col-lbl">大白话：它是干嘛的</div><p>拖动滑块调高或调低各项打分比重，点「保存偏好」生效。</p></div>
+            <div class="col-box"><div class="col-lbl">点 / 改了会影响什么</div><p>影响后续每次 BVH 候选排序时，系统更偏向选哪一类机位。</p></div>
+            <div class="col-box"><div class="col-lbl">界面上体现了什么</div><p>体现当前生效的权重数值；点「恢复默认」立刻回到黄金基线。</p></div>
+          </div>
+        </article>
+        <article class="item-card" data-search="06 · 偏好权重微调（pref） 按参考风格拟合权重 选一种基础风格（电影感 / 叙事 / 动感 / 战术）一键拟合出一套均衡权重。 帮你快速切换整套审美品味，不用自己逐个算比例。 体现拟合后的权重变化与生效状态。">
+          <h3 class="item-name">按参考风格拟合权重</h3>
+          <div class="cols-3">
+            <div class="col-box"><div class="col-lbl">大白话：它是干嘛的</div><p>选一种基础风格（电影感 / 叙事 / 动感 / 战术）一键拟合出一套均衡权重。</p></div>
+            <div class="col-box"><div class="col-lbl">点 / 改了会影响什么</div><p>帮你快速切换整套审美品味，不用自己逐个算比例。</p></div>
+            <div class="col-box"><div class="col-lbl">界面上体现了什么</div><p>体现拟合后的权重变化与生效状态。</p></div>
+          </div>
+        </article></div>
+      </section>
+      <section class="guide-sec" id="p4-highlights">
+        <div class="sec-top">
+          <span class="sec-tag">SHOT</span>
+          <h2>07 · 高光列表（SHOT）</h2>
+        </div>
+        <p class="sec-intro">表格形式一览当前 Demo 自动识别出的所有高光镜头清单。</p>
+        <div class="item-list">
+        <article class="item-card" data-search="07 · 高光列表（shot） 高光数据表（数值列右对齐） 按镜头编号、回合、主角、事件描述、击杀数、时长、综合评分、主模板整齐排开。 点击任意一行可快速定位查看该镜头的详细参数。 所有时长、击杀数、评分采用等宽数字右对齐，方便一眼对比哪镜分最高。">
+          <h3 class="item-name">高光数据表（数值列右对齐）</h3>
+          <div class="cols-3">
+            <div class="col-box"><div class="col-lbl">大白话：它是干嘛的</div><p>按镜头编号、回合、主角、事件描述、击杀数、时长、综合评分、主模板整齐排开。</p></div>
+            <div class="col-box"><div class="col-lbl">点 / 改了会影响什么</div><p>点击任意一行可快速定位查看该镜头的详细参数。</p></div>
+            <div class="col-box"><div class="col-lbl">界面上体现了什么</div><p>所有时长、击杀数、评分采用等宽数字右对齐，方便一眼对比哪镜分最高。</p></div>
+          </div>
+        </article></div>
+      </section>
+      <section class="guide-sec" id="p4-camera">
+        <div class="sec-top">
+          <span class="sec-tag">CAM</span>
+          <h2>08 · 机位与变体（CAM）</h2>
+        </div>
+        <p class="sec-intro">查看系统内置的 36 种机位模板与 12 种多机位组合变体，以及当前工程各视角的占比分布。</p>
+        <div class="item-list">
+        <article class="item-card" data-search="08 · 机位与变体（cam） 变体清单与视角家族分布 展示全景、静镜、跟拍、越肩、敌人倒地、一镜双物等视角各自的用途和当前工程使用次数。 帮助你了解选不同 variant（如 cinema_30s / narrative_mix / storyboard）实际会拍出什么节奏。 体现当前 demo 编排中动静镜比例是否均衡。">
+          <h3 class="item-name">变体清单与视角家族分布</h3>
+          <div class="cols-3">
+            <div class="col-box"><div class="col-lbl">大白话：它是干嘛的</div><p>展示全景、静镜、跟拍、越肩、敌人倒地、一镜双物等视角各自的用途和当前工程使用次数。</p></div>
+            <div class="col-box"><div class="col-lbl">点 / 改了会影响什么</div><p>帮助你了解选不同 Variant（如 cinema_30s / narrative_mix / storyboard）实际会拍出什么节奏。</p></div>
+            <div class="col-box"><div class="col-lbl">界面上体现了什么</div><p>体现当前 Demo 编排中动静镜比例是否均衡。</p></div>
+          </div>
+        </article></div>
+      </section>
+      <section class="guide-sec" id="p4-media">
+        <div class="sec-top">
+          <span class="sec-tag">MP4</span>
+          <h2>09 · 成片与拼图（MP4）</h2>
+        </div>
+        <p class="sec-intro">成片仓库与质检台——所有录完封装好的 .mp4 视频和分镜检查拼图都集中在这里。</p>
+        <div class="item-list">
+        <article class="item-card" data-search="09 · 成片与拼图（mp4） 成片播放器与下载/路径复制 直接点击列表里的 .mp4 在网页内回放，检查画面、音画同步与流畅度。 无需自己翻文件夹找录像；搭配审片按钮可直接对任意成片做 ai 质检。 体现每条成片的分辨率、时长、体积和所在磁盘路径。">
+          <h3 class="item-name">成片播放器与下载/路径复制</h3>
+          <div class="cols-3">
+            <div class="col-box"><div class="col-lbl">大白话：它是干嘛的</div><p>直接点击列表里的 .mp4 在网页内回放，检查画面、音画同步与流畅度。</p></div>
+            <div class="col-box"><div class="col-lbl">点 / 改了会影响什么</div><p>无需自己翻文件夹找录像；搭配审片按钮可直接对任意成片做 AI 质检。</p></div>
+            <div class="col-box"><div class="col-lbl">界面上体现了什么</div><p>体现每条成片的分辨率、时长、体积和所在磁盘路径。</p></div>
+          </div>
+        </article>
+        <article class="item-card" data-search="09 · 成片与拼图（mp4） 分镜 proof 拼图画廊 自动把每个切镜点抽帧拼成大图，一眼扫完有没有黑屏、穿墙或错位。 发现哪一镜不对劲可以直接回导演构图台微调那一段。 体现关键帧画面质量与切镜节奏。">
+          <h3 class="item-name">分镜 Proof 拼图画廊</h3>
+          <div class="cols-3">
+            <div class="col-box"><div class="col-lbl">大白话：它是干嘛的</div><p>自动把每个切镜点抽帧拼成大图，一眼扫完有没有黑屏、穿墙或错位。</p></div>
+            <div class="col-box"><div class="col-lbl">点 / 改了会影响什么</div><p>发现哪一镜不对劲可以直接回导演构图台微调那一段。</p></div>
+            <div class="col-box"><div class="col-lbl">界面上体现了什么</div><p>体现关键帧画面质量与切镜节奏。</p></div>
+          </div>
+        </article></div>
+      </section>
+      <section class="guide-sec" id="p4-settings">
+        <div class="sec-top">
+          <span class="sec-tag">双开</span>
+          <h2>10 · 模型 API 与设置（双开）</h2>
+        </div>
+        <p class="sec-intro">配置两套独立 AI 模型（左侧「文本 LLM」负责理解提示词写分镜，右侧「多模态视觉/视频」负责看成片审片），并内置本机环境与 R18 安全自检。顶栏点「模型 API 与设置」也会以弹窗打开同一套界面。</p>
+        <div class="item-list">
+        <article class="item-card" data-search="10 · 模型 api 与设置（双开） 双槽模型卡片（文本 llm + 多模态视觉） 点厂商预设胶囊（如 deepseek、通义百炼、openai 等）自动填好接口地址和模型名，粘贴 api key 点「保存配置」立即生效；点「测试连通」可实时测延迟与可用性。 决定了多轮提示词优化、配方生成、成片审片分别用哪家模型；不填 key 时所有基础功能也都能纯离线稳定运行。 卡片状态与测试框实时体现接口延迟（ms）、模型是否就绪以及报错原因。">
+          <h3 class="item-name">双槽模型卡片（文本 LLM + 多模态视觉）</h3>
+          <div class="cols-3">
+            <div class="col-box"><div class="col-lbl">大白话：它是干嘛的</div><p>点厂商预设胶囊（如 DeepSeek、通义百炼、OpenAI 等）自动填好接口地址和模型名，粘贴 API Key 点「保存配置」立即生效；点「测试连通」可实时测延迟与可用性。</p></div>
+            <div class="col-box"><div class="col-lbl">点 / 改了会影响什么</div><p>决定了多轮提示词优化、配方生成、成片审片分别用哪家模型；不填 Key 时所有基础功能也都能纯离线稳定运行。</p></div>
+            <div class="col-box"><div class="col-lbl">界面上体现了什么</div><p>卡片状态与测试框实时体现接口延迟（ms）、模型是否就绪以及报错原因。</p></div>
+          </div>
+        </article>
+        <article class="item-card" data-search="10 · 模型 api 与设置（双开） 任务分工路由表 分别指定「一键编排 / 多轮优化 / 配方设计 / 对话问答 / 视觉审片 / 参考视频反推」走文本槽还是视觉槽。 让你把便宜快的文本模型和强悍的多模态视频模型各司其职。 顶栏 api 状态胶囊会体现当前处于单开、双开还是纯离线模式。">
+          <h3 class="item-name">任务分工路由表</h3>
+          <div class="cols-3">
+            <div class="col-box"><div class="col-lbl">大白话：它是干嘛的</div><p>分别指定「一键编排 / 多轮优化 / 配方设计 / 对话问答 / 视觉审片 / 参考视频反推」走文本槽还是视觉槽。</p></div>
+            <div class="col-box"><div class="col-lbl">点 / 改了会影响什么</div><p>让你把便宜快的文本模型和强悍的多模态视频模型各司其职。</p></div>
+            <div class="col-box"><div class="col-lbl">界面上体现了什么</div><p>顶栏 API 状态胶囊会体现当前处于单开、双开还是纯离线模式。</p></div>
+          </div>
+        </article>
+        <article class="item-card" data-search="10 · 模型 api 与设置（双开） 本机环境 &amp; r18 自检页签 一键检测 cs2 路径、hlae、ffmpeg、地图 bvh 网格、steam 注册表只读状态与反作弊进程。 帮你提前发现环境缺漏，确保点击渲染前万无一失。 每一项用绿色对勾或红色告警标清，且严格遵守 r18 不改动 steam 与游戏目录。">
+          <h3 class="item-name">本机环境 &amp; R18 自检页签</h3>
+          <div class="cols-3">
+            <div class="col-box"><div class="col-lbl">大白话：它是干嘛的</div><p>一键检测 CS2 路径、HLAE、ffmpeg、地图 BVH 网格、Steam 注册表只读状态与反作弊进程。</p></div>
+            <div class="col-box"><div class="col-lbl">点 / 改了会影响什么</div><p>帮你提前发现环境缺漏，确保点击渲染前万无一失。</p></div>
+            <div class="col-box"><div class="col-lbl">界面上体现了什么</div><p>每一项用绿色对勾或红色告警标清，且严格遵守 R18 不改动 Steam 与游戏目录。</p></div>
+          </div>
+        </article></div>
+      </section>
+      <section class="guide-sec" id="p4-tools">
+        <div class="sec-top">
+          <span class="sec-tag">CLI</span>
+          <h2>11 · 本地工具集（CLI）</h2>
+        </div>
+        <p class="sec-intro">面向进阶用户的命令行速查与工作区诊断页。</p>
+        <div class="item-list">
+        <article class="item-card" data-search="11 · 本地工具集（cli） 环境诊断 &amp; 常用 cli 命令清单 展示当前工作区目录、python/hlae/ffmpeg 路径，以及对应的一键命令行指令（如 cs2cam auto / plan --round-focus / experience --check）。 方便批处理脚本化运行或在终端里复现同样的编排结果。 体现真实本机工具路径与版本，绝无虚构占位路径。">
+          <h3 class="item-name">环境诊断 &amp; 常用 CLI 命令清单</h3>
+          <div class="cols-3">
+            <div class="col-box"><div class="col-lbl">大白话：它是干嘛的</div><p>展示当前工作区目录、Python/HLAE/ffmpeg 路径，以及对应的一键命令行指令（如 cs2cam auto / plan --round-focus / experience --check）。</p></div>
+            <div class="col-box"><div class="col-lbl">点 / 改了会影响什么</div><p>方便批处理脚本化运行或在终端里复现同样的编排结果。</p></div>
+            <div class="col-box"><div class="col-lbl">界面上体现了什么</div><p>体现真实本机工具路径与版本，绝无虚构占位路径。</p></div>
+          </div>
+        </article></div>
+      </section>
+      <section class="guide-sec" id="render-modal">
+        <div class="sec-top">
+          <span class="sec-tag">R18</span>
+          <h2>12 · 离线渲染确认弹窗与安全须知</h2>
+        </div>
+        <p class="sec-intro">只要涉及真正启动 CS2 + HLAE 录制 .mp4，都会先弹出这道安全确认闸门。</p>
+        <div class="item-list">
+        <article class="item-card" data-search="12 · 离线渲染确认弹窗与安全须知 环境预检清单 + 渲染前须知 自动检查磁盘空间、hlae、cs2、第三方反作弊软件（如 5e/完美对战平台是否已退出）、是否携带 -insecure +sv_lan 1 彻底断开 valve 服务器。 任何红灯阻断项未排除前，启动按钮会被保护锁定，防止白录或触发安全风险。 明确列出预计录制时长、输出目录和 r18 steam 隔离保护状态。">
+          <h3 class="item-name">环境预检清单 + 渲染前须知</h3>
+          <div class="cols-3">
+            <div class="col-box"><div class="col-lbl">大白话：它是干嘛的</div><p>自动检查磁盘空间、HLAE、CS2、第三方反作弊软件（如 5E/完美对战平台是否已退出）、是否携带 -insecure +sv_lan 1 彻底断开 Valve 服务器。</p></div>
+            <div class="col-box"><div class="col-lbl">点 / 改了会影响什么</div><p>任何红灯阻断项未排除前，启动按钮会被保护锁定，防止白录或触发安全风险。</p></div>
+            <div class="col-box"><div class="col-lbl">界面上体现了什么</div><p>明确列出预计录制时长、输出目录和 R18 Steam 隔离保护状态。</p></div>
+          </div>
+        </article>
+        <article class="item-card" data-search="12 · 离线渲染确认弹窗与安全须知 「我已阅读并同意上述渲染须知」开关 + 启动离线渲染 打开确认开关后才能点启动；录制期间请勿最小化或手动关闭弹出的 cs2 窗口，录完会自动退出并封装成 .mp4。 后台隔离在 workspace/mmcfg 运行，绝不覆盖你的游戏准星、键位和 steam 云存档。 弹窗关闭后，主界面 02 区域和顶栏会持续播报录制进度与最终成片链接。">
+          <h3 class="item-name">「我已阅读并同意上述渲染须知」开关 + 启动离线渲染</h3>
+          <div class="cols-3">
+            <div class="col-box"><div class="col-lbl">大白话：它是干嘛的</div><p>打开确认开关后才能点启动；录制期间请勿最小化或手动关闭弹出的 CS2 窗口，录完会自动退出并封装成 .mp4。</p></div>
+            <div class="col-box"><div class="col-lbl">点 / 改了会影响什么</div><p>后台隔离在 workspace/mmcfg 运行，绝不覆盖你的游戏准星、键位和 Steam 云存档。</p></div>
+            <div class="col-box"><div class="col-lbl">界面上体现了什么</div><p>弹窗关闭后，主界面 02 区域和顶栏会持续播报录制进度与最终成片链接。</p></div>
+          </div>
+        </article></div>
+      </section>
+  </main>
+</div>
+<script>
+const box=document.getElementById('searchBox');
+const cards=[...document.querySelectorAll('.item-card')];
+const secs=[...document.querySelectorAll('.guide-sec')];
+const empty=document.getElementById('emptySearch');
+box.addEventListener('input',()=>{
+  const q=box.value.trim().toLowerCase();
+  let visible=0;
+  cards.forEach(c=>{
+    const ok=!q||c.dataset.search.includes(q);
+    c.style.display=ok?'':'none';
+    if(ok)visible++;
+  });
+  secs.forEach(s=>{
+    const any=[...s.querySelectorAll('.item-card')].some(c=>c.style.display!=='none');
+    s.style.display=any?'':'none';
+  });
+  empty.style.display=visible===0?'block':'none';
+});
+document.getElementById('themeToggle').onclick=()=>{
+  const cur=document.documentElement.getAttribute('data-theme');
+  document.documentElement.setAttribute('data-theme',cur==='light'?'dark':'light');
+};
+</script>
+</body>
+</html>

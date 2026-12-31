@@ -1,0 +1,32 @@
+{
+  "id": "victim_fall_dramatic_lock",
+  "name": "敌人倒地特写缓推",
+  "version": 1,
+  "description": "纯被击杀者视角近距特写：从前侧方贴近敌方躯干，随命中瞬间长焦微推进记录倒地冲击力。",
+  "author": "cs2cam",
+  "tags": ["enemy_death", "closeup", "victim_pure"],
+  "anchor": "victim",
+  "look_target": "hero",
+  "motion_state": "SLOW_DRIFT",
+  "perspective_family": "enemy_death",
+  "require_both_subjects": false,
+  "avoid_smoke": true,
+  "recommended_roles": ["reaction", "victim_pure_close"],
+  "camera": {
+    "back_start": -138.0,
+    "back_end": -118.0,
+    "side_start": 44.0,
+    "side_end": 36.0,
+    "z_start": 48.0,
+    "z_end": 40.0,
+    "yaw_sweep_deg": 10.0,
+    "fov_start": 56.0,
+    "fov_end": 48.0,
+    "look_z_offset": 42.0,
+    "look_ahead": 180.0,
+    "pan_ratio": 1.0,
+    "smooth_seconds": 0.24,
+    "easing": "ease_out",
+    "static_lock": false
+  }
+}

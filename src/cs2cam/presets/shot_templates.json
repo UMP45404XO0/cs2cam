@@ -1,0 +1,29 @@
+{
+  "low_push_in": {
+    "dist_start": 280.0,
+    "dist_end": 180.0,
+    "side": 60.0,
+    "z": -30.0,
+    "fov_start": 90.0,
+    "fov_end": 78.0
+  },
+  "over_shoulder": {
+    "back": 120.0,
+    "side": 45.0,
+    "z": 25.0,
+    "fov": 90.0
+  },
+  "orbit": {
+    "radius": 220.0,
+    "center_offset": 180.0,
+    "sweep": 90.0,
+    "z": 40.0,
+    "fov": 85.0
+  },
+  "lock_follow": {
+    "back": 150.0,
+    "side": 25.0,
+    "z": 35.0,
+    "fov": 90.0
+  }
+}

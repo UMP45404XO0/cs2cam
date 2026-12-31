@@ -1,0 +1,32 @@
+{
+  "id": "dual_anchor_story_depth",
+  "name": "一镜双物叙事景深（非重叠S级）",
+  "version": 1,
+  "description": "高阶叙事构图：零位移静态景深机位搭配平滑焦距推进（74°→54°），侧移分离前景与后景双关键物体（玩家+C4/枪械/道具/阵亡敌人）使二者清晰同框且零重叠。",
+  "author": "cs2cam",
+  "tags": ["static", "narrative", "dual_anchor", "focal_zoom", "non_overlap"],
+  "anchor": "duel_pair",
+  "look_target": "midpoint",
+  "motion_state": "STATIC",
+  "perspective_family": "static",
+  "require_both_subjects": true,
+  "avoid_smoke": true,
+  "recommended_roles": ["dual_anchor_story", "establish", "action", "first_kill_predator_prey"],
+  "camera": {
+    "back_start": 168.0,
+    "back_end": 168.0,
+    "side_start": 70.0,
+    "side_end": 70.0,
+    "z_start": 54.0,
+    "z_end": 54.0,
+    "yaw_sweep_deg": 0.0,
+    "fov_start": 74.0,
+    "fov_end": 54.0,
+    "look_z_offset": 46.0,
+    "look_ahead": 220.0,
+    "pan_ratio": 0.14,
+    "smooth_seconds": 0.28,
+    "easing": "ease_in_out",
+    "static_lock": true
+  }
+}

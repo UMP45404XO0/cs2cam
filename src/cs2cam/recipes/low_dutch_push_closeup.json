@@ -1,0 +1,32 @@
+{
+  "id": "low_dutch_push_closeup",
+  "name": "低机位紧贴推镜特写",
+  "version": 1,
+  "description": "贴近膝部高度的电影感缓推特写，强化主角枪口与步伐压迫感，适配爆发近战与推进瞬间。",
+  "author": "cs2cam",
+  "tags": ["closeup", "low_angle", "push_in", "yebanweiqin"],
+  "anchor": "hero",
+  "look_target": "hero_aim",
+  "motion_state": "DYNAMIC",
+  "perspective_family": "dynamic_motion",
+  "require_both_subjects": false,
+  "avoid_smoke": true,
+  "recommended_roles": ["action", "hero_cu_mid", "main"],
+  "camera": {
+    "back_start": 136.0,
+    "back_end": 96.0,
+    "side_start": 66.0,
+    "side_end": 48.0,
+    "z_start": 30.0,
+    "z_end": 36.0,
+    "yaw_sweep_deg": 12.0,
+    "fov_start": 62.0,
+    "fov_end": 52.0,
+    "look_z_offset": 44.0,
+    "look_ahead": 280.0,
+    "pan_ratio": 1.0,
+    "smooth_seconds": 0.22,
+    "easing": "ease_in_out",
+    "static_lock": false
+  }
+}

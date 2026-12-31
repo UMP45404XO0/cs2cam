@@ -1,0 +1,32 @@
+{
+  "id": "narrative_static_zoom_lens",
+  "name": "叙事静镜光学变焦",
+  "version": 1,
+  "description": "电影叙事镜头语言：零位移锁定三脚架搭配平滑光学焦距推拉（82°→50°），取消无意义平移与抖动，强化电影叙事凝视感。",
+  "author": "cs2cam",
+  "tags": ["static", "narrative", "focal_zoom", "zero_shake"],
+  "anchor": "hero",
+  "look_target": "hero",
+  "motion_state": "STATIC",
+  "perspective_family": "static",
+  "require_both_subjects": false,
+  "avoid_smoke": true,
+  "recommended_roles": ["establish", "narrative_zoom_open", "reaction"],
+  "camera": {
+    "back_start": 176.0,
+    "back_end": 176.0,
+    "side_start": 74.0,
+    "side_end": 74.0,
+    "z_start": 52.0,
+    "z_end": 52.0,
+    "yaw_sweep_deg": 0.0,
+    "fov_start": 82.0,
+    "fov_end": 50.0,
+    "look_z_offset": 46.0,
+    "look_ahead": 180.0,
+    "pan_ratio": 0.16,
+    "smooth_seconds": 0.28,
+    "easing": "ease_in_out",
+    "static_lock": true
+  }
+}

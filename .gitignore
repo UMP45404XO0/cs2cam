@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Game / media / tool binaries (never commit)
+*.dem
+*.vpk
+*.mesh
+*.glb
+*.gltf
+*.npz
+*.parquet
+*.mp4
+*.mov
+*.wav
+*.tga
+*.exe
+*.dll
+
+# Runtime output
+render/
+out/
+cache/
+tools/
+logs/
+analysis/
+campaths/
+config.json
+ui_prefs.json
+ui_assets/
+creative_presets/
+variants/
+
+# Local agent/test artifacts
+.agents/
+pytest-of-*/

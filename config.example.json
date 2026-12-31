@@ -1,0 +1,34 @@
+{
+  "workspace": "%LOCALAPPDATA%\\cs2cam",
+  "steam_dir": "C:\\Program Files (x86)\\Steam",
+  "cs2_exe": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\cs2.exe",
+  "hlae_dir": "%LOCALAPPDATA%\\cs2cam\\tools\\HLAE",
+  "hlae_exe": "%LOCALAPPDATA%\\cs2cam\\tools\\HLAE\\HLAE.exe",
+  "insecure": true,
+  "llm": {
+    "text": {
+      "enabled": true,
+      "provider": "dashscope_realtime",
+      "base_url": "",
+      "api_key_env": "DASHSCOPE_API_KEY",
+      "model": "qwen3.8-omni-flash-realtime",
+      "workspace_id": "",
+      "region": "cn-beijing",
+      "voice": "Tina",
+      "timeout_sec": 90
+    },
+    "vision": {
+      "enabled": true,
+      "provider": "dashscope_realtime",
+      "base_url": "",
+      "api_key_env": "DASHSCOPE_API_KEY",
+      "model": "qwen3.8-omni-flash-realtime",
+      "workspace_id": "",
+      "region": "cn-beijing",
+      "voice": "Tina",
+      "supports_video_url": true,
+      "video_fps": 1.0,
+      "timeout_sec": 90
+    }
+  }
+}

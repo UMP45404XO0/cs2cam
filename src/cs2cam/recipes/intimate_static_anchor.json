@@ -1,0 +1,32 @@
+{
+  "id": "intimate_static_anchor",
+  "name": "贴身纯静镜三脚架",
+  "version": 1,
+  "description": "零位移高主体占比静镜：把动静节奏留给选手自身的闪身与拉枪动作，适合静动切点对比。",
+  "author": "cs2cam",
+  "tags": ["static", "closeup", "pure_static"],
+  "anchor": "hero",
+  "look_target": "hero",
+  "motion_state": "STATIC",
+  "perspective_family": "static",
+  "require_both_subjects": false,
+  "avoid_smoke": true,
+  "recommended_roles": ["static_pure_open", "establish", "reaction"],
+  "camera": {
+    "back_start": 142.0,
+    "back_end": 142.0,
+    "side_start": 58.0,
+    "side_end": 58.0,
+    "z_start": 48.0,
+    "z_end": 48.0,
+    "yaw_sweep_deg": 0.0,
+    "fov_start": 56.0,
+    "fov_end": 56.0,
+    "look_z_offset": 46.0,
+    "look_ahead": 220.0,
+    "pan_ratio": 0.28,
+    "smooth_seconds": 0.18,
+    "easing": "linear",
+    "static_lock": true
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "master",
+  "width": 1920,
+  "height": 1080,
+  "fps": 60,
+  "encoder": "libx264",
+  "container": "mp4",
+  "ffmpeg_args": "-c:v libx264 -preset medium -crf 15 -pix_fmt yuv420p -y {QUOTE}{AFX_OUTPUT_FILE}{QUOTE}"
+}

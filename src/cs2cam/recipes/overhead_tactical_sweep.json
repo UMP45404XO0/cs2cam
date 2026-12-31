@@ -1,0 +1,32 @@
+{
+  "id": "overhead_tactical_sweep",
+  "name": "战术斜俯视全景建立",
+  "version": 1,
+  "description": "精炼高空战术全景机位：控制机高避开室内顶棚，缓速扫过双方交火中点交代阵型与站位。",
+  "author": "cs2cam",
+  "tags": ["panoramic", "tactical", "establish"],
+  "anchor": "midpoint",
+  "look_target": "midpoint",
+  "motion_state": "SLOW_DRIFT",
+  "perspective_family": "panoramic",
+  "require_both_subjects": true,
+  "avoid_smoke": true,
+  "recommended_roles": ["establish", "pano_wide_hero"],
+  "camera": {
+    "back_start": 270.0,
+    "back_end": 230.0,
+    "side_start": 160.0,
+    "side_end": 120.0,
+    "z_start": 245.0,
+    "z_end": 215.0,
+    "yaw_sweep_deg": 18.0,
+    "fov_start": 78.0,
+    "fov_end": 74.0,
+    "look_z_offset": 38.0,
+    "look_ahead": 200.0,
+    "pan_ratio": 1.0,
+    "smooth_seconds": 0.28,
+    "easing": "ease_in_out",
+    "static_lock": false
+  }
+}

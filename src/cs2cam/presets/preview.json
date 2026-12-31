@@ -1,0 +1,9 @@
+{
+  "name": "preview",
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "encoder": "libx264",
+  "container": "mp4",
+  "ffmpeg_args": "-c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p -y {QUOTE}{AFX_OUTPUT_FILE}{QUOTE}"
+}

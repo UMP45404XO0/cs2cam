@@ -1,0 +1,32 @@
+{
+  "id": "lateral_duel_glide",
+  "name": "对枪侧翼匀速滑轨",
+  "version": 1,
+  "description": "沿对枪连线侧方平行滑移的电影滑轨机位，呈现闪身急停与双人拉枪对峙的空间距离感。",
+  "author": "cs2cam",
+  "tags": ["duel", "dolly", "dynamic_motion"],
+  "anchor": "duel_pair",
+  "look_target": "midpoint",
+  "motion_state": "DYNAMIC",
+  "perspective_family": "dynamic_motion",
+  "require_both_subjects": true,
+  "avoid_smoke": true,
+  "recommended_roles": ["action", "duel_predator_prey"],
+  "camera": {
+    "back_start": 135.0,
+    "back_end": 115.0,
+    "side_start": 92.0,
+    "side_end": 54.0,
+    "z_start": 56.0,
+    "z_end": 50.0,
+    "yaw_sweep_deg": 14.0,
+    "fov_start": 66.0,
+    "fov_end": 58.0,
+    "look_z_offset": 44.0,
+    "look_ahead": 240.0,
+    "pan_ratio": 1.0,
+    "smooth_seconds": 0.22,
+    "easing": "ease_in_out",
+    "static_lock": false
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "telephoto_predator_ambush",
+  "name": "长焦伏击双人照面（静镜）",
+  "version": 1,
+  "description": "「螳螂捕蝉黄雀在后」长焦压缩静镜：零位移三脚架锁在前景角色肩后侧方，同框压出前景与后景对手的对枪张力。",
+  "author": "cs2cam",
+  "tags": ["predator_prey", "static", "telephoto", "dual_subject"],
+  "anchor": "duel_pair",
+  "look_target": "midpoint",
+  "motion_state": "STATIC",
+  "perspective_family": "static",
+  "require_both_subjects": true,
+  "avoid_smoke": true,
+  "recommended_roles": ["first_kill_predator_prey", "final_kill_predator_prey", "action"],
+  "camera": {
+    "back_start": 152.0,
+    "back_end": 152.0,
+    "side_start": 48.0,
+    "side_end": 48.0,
+    "z_start": 60.0,
+    "z_end": 60.0,
+    "yaw_sweep_deg": 0.0,
+    "fov_start": 54.0,
+    "fov_end": 54.0,
+    "look_z_offset": 46.0,
+    "look_ahead": 260.0,
+    "pan_ratio": 0.25,
+    "smooth_seconds": 0.20,
+    "easing": "linear",
+    "static_lock": true
+  }
+}

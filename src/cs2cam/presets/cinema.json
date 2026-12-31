@@ -1,0 +1,9 @@
+{
+  "name": "cinema",
+  "width": 3840,
+  "height": 2160,
+  "fps": 60,
+  "encoder": "prores_ks",
+  "container": "mov",
+  "ffmpeg_args": "-c:v prores_ks -profile:v 3 -pix_fmt yuv422p10le -y {QUOTE}{AFX_OUTPUT_FILE}{QUOTE}"
+}
